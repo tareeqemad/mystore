@@ -1,0 +1,79 @@
+.confirmation-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 40px 20px;
+}
+
+.confirmation-items {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #f8f9fa;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  width: 100%;
+}
+
+.success-icon {
+  font-size: 80px;
+  margin-bottom: 20px;
+  animation: bounce 1s ease-in-out;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.confirmation-header {
+  color: #33B5E5;
+  font-size: 36px;
+  margin: 0 0 20px 0;
+  font-weight: bold;
+}
+
+.confirmation-item {
+  margin-bottom: 20px;
+  font-size: 18px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.confirmation-item strong {
+  color: #33B5E5;
+  font-size: 20px;
+}
+
+.confirmation-message {
+  margin: 30px 0;
+  font-size: 16px;
+  color: #666;
+  font-style: italic;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 12px 30px;
+  background-color: #33B5E5;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #0099CC;
+  text-decoration: none;
+}

@@ -1,0 +1,12 @@
+<header class="header">
+  <h1><a routerLink="/">MyStore</a></h1>
+
+  <nav class="nav-bar">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Product List</a>
+    <span class="separator">|</span>
+    <a routerLink="/cart" routerLinkActive="active">
+      Cart
+      <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,20 @@
+<div class="confirmation-container">
+  <div class="confirmation-items">
+    <div class="success-icon">🎉</div>
+    <h2 class="confirmation-header">Success!</h2>
+
+    <p class="confirmation-item">
+      Thank you, <strong>{{ name }}</strong>! 🎊
+    </p>
+
+    <p class="confirmation-item">
+      Your order total is <strong>{{ total | currency }}</strong>.
+    </p>
+
+    <p class="confirmation-message">
+      Your order has been confirmed and will be shipped soon! 🚀
+    </p>
+
+    <a routerLink="/" class="back-button">Back to products</a>
+  </div>
+</div>

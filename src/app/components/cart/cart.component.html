@@ -1,0 +1,82 @@
+<div *ngIf="items.length === 0" class="empty-cart-message">
+  <p>Your cart is empty.</p>
+</div>
+
+<div *ngIf="items.length > 0" class="cart-container">
+  <div class="cart-panel">
+    <h2>Cart Items</h2>
+    <div *ngFor="let item of items" class="cart-item">
+      <img [src]="item.product.url" [alt]="item.product.name" />
+
+      <div class="cart-item-details">
+        <div>
+          <h3>{{ item.product.name }}</h3>
+          <p>Price: {{ item.product.price | currency }}</p>
+          <label>
+            Quantity:
+            <input
+              type="number"
+              [ngModel]="item.quantity"
+              (ngModelChange)="updateQuantity(item.product.id, $event)"
+              min="1"
+              class="quantity-input"
+            />
+          </label>
+          <p><strong>Subtotal: {{ item.product.price * item.quantity | currency }}</strong></p>
+        </div>
+        <button (click)="removeItem(item.product.id)">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cart-panel">
+    <h2>Total: {{ total | currency }}</h2>
+
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+      <div class="form-margin">
+        <label>
+          Name:
+          <input
+            name="name"
+            [ngModel]="name"
+            (ngModelChange)="name = $event"
+            required
+            minlength="3"
+            placeholder="(minimum 3 characters)"
+          />
+        </label>
+      </div>
+
+      <div class="form-margin">
+        <label>
+          Address:
+          <input
+            name="address"
+            [ngModel]="address"
+            (ngModelChange)="address = $event"
+            required
+            minlength="5"
+            placeholder="(minimum 5 characters)"
+          />
+        </label>
+      </div>
+
+      <div class="form-margin">
+        <label>
+          Credit Card:
+          <input
+            name="creditCard"
+            [ngModel]="creditCard"
+            (ngModelChange)="creditCard = $event"
+            required
+            minlength="16"
+            maxlength="16"
+            placeholder="(16-digit number)"
+          />
+        </label>
+      </div>
+
+      <button type="submit" [disabled]="f.invalid">Submit Order</button>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<div class="product-container">
+  <div *ngIf="loading">Loading products...</div>
+  <div *ngIf="error">{{ error }}</div>
+
+  <ul *ngIf="!loading && !error" class="product-index">
+    <app-product-item
+      *ngFor="let product of products; trackBy: trackByProductId"
+      [product]="product"
+      (addToCart)="onAddToCart(product, $event)"
+    >
+    </app-product-item>
+  </ul>
+</div>
